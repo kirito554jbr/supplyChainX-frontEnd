@@ -1,0 +1,342 @@
+<!-- Animated Hero Section with Gradient Background -->
+<div class="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-blue-700 text-white">
+  <!-- Animated Background Shapes -->
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+    <div class="absolute top-40 left-40 w-80 h-80 bg-indigo-500 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+  </div>
+
+  <div class="container mx-auto px-4 py-24 relative z-10">
+    <div class="max-w-4xl mx-auto text-center">
+      <!-- Main Heading with Animation -->
+      <h1
+        class="text-6xl md:text-7xl font-extrabold mb-6 leading-tight"
+        data-aos="fade-down"
+        data-aos-duration="1000">
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">
+          Transform Your
+        </span>
+        <br>
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-200 to-purple-200">
+          Supply Chain
+        </span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p
+        class="text-xl md:text-2xl mb-10 text-blue-100 leading-relaxed"
+        data-aos="fade-up"
+        data-aos-delay="200">
+        Streamline operations, boost efficiency, and scale your business with our
+        <span class="text-white font-semibold">next-generation ERP platform</span>
+      </p>
+
+      <!-- CTA Buttons -->
+      <div
+        class="flex flex-col sm:flex-row gap-4 justify-center"
+        data-aos="zoom-in"
+        data-aos-delay="400">
+        <button
+          (click)="getStarted()"
+          class="group relative px-8 py-4 bg-white text-indigo-600 rounded-full font-bold text-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+          <span class="relative z-10">Get Started Free</span>
+          <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <span class="absolute inset-0 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-bold">
+            Let's Go! →
+          </span>
+        </button>
+        <button class="px-8 py-4 bg-transparent border-2 border-white text-white rounded-full font-bold text-lg hover:bg-white hover:text-indigo-600 transition duration-300 hover:scale-105">
+          Watch Demo
+        </button>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div
+        class="mt-16 animate-bounce"
+        data-aos="fade"
+        data-aos-delay="1000">
+        <svg class="w-6 h-6 mx-auto text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Features Section with Cards -->
+<div class="py-24 bg-gradient-to-b from-gray-50 to-white">
+  <div class="container mx-auto px-4">
+    <!-- Section Header -->
+    <div
+      class="text-center mb-20"
+      data-aos="fade-up">
+      <span class="text-indigo-600 font-semibold text-sm uppercase tracking-wider">Powerful Features</span>
+      <h2 class="text-5xl font-bold text-gray-900 mt-3 mb-4">
+        Everything You Need,
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
+          All in One Place
+        </span>
+      </h2>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Comprehensive tools designed to manage every aspect of your business operations
+      </p>
+    </div>
+
+    <!-- Feature Cards Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      <div
+        *ngFor="let feature of features; let i = index"
+        [attr.data-aos]="'flip-left'"
+        [attr.data-aos-delay]="i * 100"
+        (click)="navigateTo(feature.route)"
+        class="group relative bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100 hover:border-{{feature.color}}-300 overflow-hidden transform hover:-translate-y-2">
+
+        <!-- Animated Background Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-br from-{{feature.color}}-50 to-{{feature.color}}-100 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+        <!-- Content -->
+        <div class="relative z-10">
+          <!-- Icon -->
+          <div class="w-16 h-16 bg-gradient-to-br from-{{feature.color}}-400 to-{{feature.color}}-600 rounded-2xl flex items-center justify-center mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-lg">
+            <!-- Production Icon -->
+            <svg *ngIf="feature.icon === 'production'" class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+            </svg>
+            <!-- Procurement Icon -->
+            <svg *ngIf="feature.icon === 'procurement'" class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+            <!-- Sales Icon -->
+            <svg *ngIf="feature.icon === 'sales'" class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+            </svg>
+            <!-- Delivery Icon -->
+            <svg *ngIf="feature.icon === 'delivery'" class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
+            </svg>
+            <!-- Inventory Icon -->
+            <svg *ngIf="feature.icon === 'inventory'" class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+            </svg>
+            <!-- Users Icon -->
+            <svg *ngIf="feature.icon === 'users'" class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+          </div>
+
+          <!-- Title -->
+          <h3 class="text-2xl font-bold mb-3 text-gray-900 group-hover:text-{{feature.color}}-700 transition-colors duration-300">
+            {{ feature.title }}
+          </h3>
+
+          <!-- Description -->
+          <p class="text-gray-600 leading-relaxed mb-4">
+            {{ feature.description }}
+          </p>
+
+          <!-- Learn More Link -->
+          <div class="flex items-center text-{{feature.color}}-600 font-semibold group-hover:text-{{feature.color}}-700 transition-colors duration-300">
+            <span class="mr-2">Explore</span>
+            <svg class="w-5 h-5 transform group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Corner Accent -->
+        <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-{{feature.color}}-400 to-transparent opacity-0 group-hover:opacity-20 transition-opacity duration-500 rounded-bl-full"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Animated Stats Section -->
+<div class="py-24 bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 text-white relative overflow-hidden">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+  </div>
+
+  <div class="container mx-auto px-4 relative z-10">
+    <div
+      class="text-center mb-16"
+      data-aos="fade-down">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Trusted by Industry Leaders</h2>
+      <p class="text-xl text-blue-100">Join thousands of companies transforming their operations</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+      <div
+        *ngFor="let stat of stats; let i = index"
+        [attr.data-aos]="'zoom-in'"
+        [attr.data-aos-delay]="i * 150"
+        class="text-center transform hover:scale-110 transition-transform duration-300">
+        <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 hover:bg-opacity-20 transition-all duration-300 border border-white border-opacity-20">
+          <div class="text-5xl md:text-6xl font-extrabold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">
+            {{ stat.value | number: '1.0-1' }}{{ stat.suffix }}
+          </div>
+          <div class="text-lg text-blue-100 font-medium">{{ stat.label }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Testimonials / Benefits Section -->
+<div class="py-24 bg-white">
+  <div class="container mx-auto px-4">
+    <div
+      class="text-center mb-20"
+      data-aos="fade-up">
+      <h2 class="text-5xl font-bold text-gray-900 mb-4">Why Choose Us?</h2>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Experience the difference with our cutting-edge platform
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <!-- Benefit 1 -->
+      <div
+        data-aos="fade-right"
+        data-aos-delay="0"
+        class="group text-center p-8 rounded-2xl hover:bg-gradient-to-br hover:from-blue-50 hover:to-indigo-50 transition-all duration-500">
+        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-500">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold mb-3 text-gray-900">Lightning Fast</h3>
+        <p class="text-gray-600">Optimized performance ensures your operations run smoothly at any scale</p>
+      </div>
+
+      <!-- Benefit 2 -->
+      <div
+        data-aos="fade-up"
+        data-aos-delay="100"
+        class="group text-center p-8 rounded-2xl hover:bg-gradient-to-br hover:from-purple-50 hover:to-pink-50 transition-all duration-500">
+        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-purple-400 to-pink-600 rounded-full flex items-center justify-center transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-500">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold mb-3 text-gray-900">Secure & Reliable</h3>
+        <p class="text-gray-600">Enterprise-grade security with 99.9% uptime guarantee</p>
+      </div>
+
+      <!-- Benefit 3 -->
+      <div
+        data-aos="fade-left"
+        data-aos-delay="200"
+        class="group text-center p-8 rounded-2xl hover:bg-gradient-to-br hover:from-green-50 hover:to-teal-50 transition-all duration-500">
+        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-green-400 to-teal-600 rounded-full flex items-center justify-center transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-500">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"></path>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold mb-3 text-gray-900">Easy to Use</h3>
+        <p class="text-gray-600">Intuitive interface designed for users of all technical levels</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA Section with Animation -->
+<div class="relative py-24 overflow-hidden">
+  <!-- Animated Gradient Background -->
+  <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 animate-gradient-x"></div>
+
+  <!-- Content -->
+  <div class="container mx-auto px-4 relative z-10">
+    <div
+      class="max-w-4xl mx-auto text-center text-white"
+      data-aos="zoom-in">
+      <h2 class="text-5xl font-extrabold mb-6 leading-tight">
+        Ready to Transform Your Business?
+      </h2>
+      <p class="text-2xl mb-10 text-purple-100">
+        Join hundreds of companies that trust our platform
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button
+          (click)="getStarted()"
+          class="group px-10 py-5 bg-white text-indigo-600 rounded-full font-bold text-xl hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+          Start Free Trial
+          <svg class="inline-block w-6 h-6 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </button>
+        <button class="px-10 py-5 bg-transparent border-2 border-white text-white rounded-full font-bold text-xl hover:bg-white hover:text-indigo-600 transition-all duration-300 transform hover:scale-105">
+          Contact Sales
+        </button>
+      </div>
+      <p class="mt-8 text-sm text-purple-200">
+        No credit card required • 14-day free trial • Cancel anytime
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Modern Footer -->
+<footer class="bg-gray-900 text-gray-300 py-16">
+  <div class="container mx-auto px-4">
+    <div class="grid md:grid-cols-4 gap-12 mb-12">
+      <div>
+        <div class="flex items-center mb-6">
+          <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg mr-3"></div>
+          <span class="text-2xl font-bold text-white">SupplyChain</span>
+        </div>
+        <p class="text-gray-400 leading-relaxed">
+          Transforming supply chain management with cutting-edge technology.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold mb-6 text-lg">Product</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Features</a></li>
+          <li><a href="#" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Pricing</a></li>
+          <li><a href="#" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Demo</a></li>
+          <li><a href="#" class="hover:text-white transition-colors hover:translate-x-1 inline-block">API</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold mb-6 text-lg">Company</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="hover:text-white transition-colors hover:translate-x-1 inline-block">About Us</a></li>
+          <li><a href="#" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Careers</a></li>
+          <li><a href="#" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Blog</a></li>
+          <li><a href="#" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-bold mb-6 text-lg">Support</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Help Center</a></li>
+          <li><a href="#" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Documentation</a></li>
+          <li><a href="#" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Privacy</a></li>
+          <li><a href="#" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+      <p class="text-gray-400">&copy; 2026 SupplyChain Management. All rights reserved.</p>
+      <div class="flex gap-6 mt-4 md:mt-0">
+        <a href="#" class="text-gray-400 hover:text-white transition-colors transform hover:scale-110">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="#" class="text-gray-400 hover:text-white transition-colors transform hover:scale-110">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+        </a>
+        <a href="#" class="text-gray-400 hover:text-white transition-colors transform hover:scale-110">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm4.441 16.892c-2.102.144-6.784.144-8.883 0C5.282 16.736 5.017 15.622 5 12c.017-3.629.285-4.736 2.558-4.892 2.099-.144 6.782-.144 8.883 0C18.718 7.264 18.982 8.378 19 12c-.018 3.629-.285 4.736-2.559 4.892zM10 9.658l4.917 2.338L10 14.342z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+

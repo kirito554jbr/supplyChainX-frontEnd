@@ -1,0 +1,145 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50">
+  <!-- Modern Animated Header -->
+  <div class="relative overflow-hidden bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 shadow-2xl">
+    <!-- Animated Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+    </div>
+
+    <!-- Floating Decorative Circles -->
+    <div class="absolute top-0 left-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-x-1/2 -translate-y-1/2 animate-pulse"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-white opacity-5 rounded-full translate-x-1/2 translate-y-1/2 animate-pulse" style="animation-delay: 1s;"></div>
+
+    <div class="container mx-auto px-4 py-10 relative z-10">
+      <div class="flex items-center justify-between">
+        <!-- Left side: Title and Description -->
+        <div class="flex-1">
+          <!-- Icon and Title -->
+          <div class="flex items-center mb-3">
+            <div class="w-14 h-14 bg-white bg-opacity-20 backdrop-blur-lg rounded-2xl flex items-center justify-center mr-4 shadow-lg transform hover:scale-110 transition-transform duration-300">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-4xl font-extrabold text-white tracking-tight drop-shadow-lg">
+                Approvisionnements
+              </h1>
+              <div class="flex items-center mt-1 space-x-2">
+                <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                <p class="text-blue-100 text-sm font-medium">Système actif</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description with icon -->
+          <div class="flex items-start space-x-2 ml-1">
+            <svg class="w-5 h-5 text-blue-200 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+            </svg>
+            <p class="text-blue-100 text-base leading-relaxed">
+              Gérez vos fournisseurs, matières premières et commandes d'approvisionnement en toute simplicité
+            </p>
+          </div>
+        </div>
+
+        <!-- Right side: Quick Stats -->
+        <div class="hidden lg:flex items-center space-x-6">
+          <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl px-6 py-4 text-center border border-white border-opacity-20 hover:bg-opacity-20 transition-all duration-300 transform hover:scale-105">
+            <div class="text-3xl font-bold text-white">{{ menuItems.length }}</div>
+            <div class="text-xs text-blue-100 font-medium mt-1">Modules</div>
+          </div>
+          <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl px-6 py-4 text-center border border-white border-opacity-20 hover:bg-opacity-20 transition-all duration-300 transform hover:scale-105">
+            <div class="text-3xl font-bold text-white">
+              <svg class="w-8 h-8 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <div class="text-xs text-blue-100 font-medium mt-1">Actif</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative bottom wave -->
+    <div class="absolute bottom-0 left-0 right-0">
+      <svg class="w-full h-6 text-gray-50" preserveAspectRatio="none" viewBox="0 0 1440 54" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 22L120 16.7C240 11 480 1.00001 720 0.700012C960 1.00001 1200 11 1320 16.7L1440 22V54H1320C1200 54 960 54 720 54C480 54 240 54 120 54H0V22Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container mx-auto px-4 py-8">
+    <!-- Dashboard Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <a
+        *ngFor="let item of menuItems"
+        [routerLink]="item.route"
+        class="group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 cursor-pointer overflow-hidden border border-gray-100">
+
+        <!-- Gradient overlay on hover -->
+        <div class="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-10 transition-opacity duration-500"
+             [ngClass]="{
+               'from-blue-400 to-blue-600': item.color.includes('blue'),
+               'from-green-400 to-green-600': item.color.includes('green'),
+               'from-purple-400 to-purple-600': item.color.includes('purple'),
+               'from-yellow-400 to-yellow-600': item.color.includes('yellow')
+             }"></div>
+
+        <!-- Top accent bar -->
+        <div class="h-1 w-full"
+             [ngClass]="{
+               'bg-gradient-to-r from-blue-400 to-blue-600': item.color.includes('blue'),
+               'bg-gradient-to-r from-green-400 to-green-600': item.color.includes('green'),
+               'bg-gradient-to-r from-purple-400 to-purple-600': item.color.includes('purple'),
+               'bg-gradient-to-r from-yellow-400 to-yellow-600': item.color.includes('yellow')
+             }"></div>
+
+        <div class="p-6 relative z-10">
+          <div class="flex items-center justify-between mb-4">
+            <!-- Animated icon container -->
+            <div [class]="item.color + ' w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500'">
+              {{ item.icon }}
+            </div>
+
+            <!-- Arrow icon -->
+            <svg class="w-6 h-6 text-gray-400 group-hover:text-blue-600 transform group-hover:translate-x-2 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </div>
+
+          <h3 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-blue-600 transition-colors duration-300">
+            {{ item.title }}
+          </h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            {{ item.description }}
+          </p>
+
+          <!-- Hover indicator -->
+          <div class="mt-4 flex items-center text-sm font-semibold text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span>Accéder</span>
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Corner accent -->
+        <div class="absolute bottom-0 right-0 w-24 h-24 opacity-5 group-hover:opacity-10 transition-opacity duration-500"
+             [ngClass]="{
+               'bg-gradient-to-tl from-blue-500': item.color.includes('blue'),
+               'bg-gradient-to-tl from-green-500': item.color.includes('green'),
+               'bg-gradient-to-tl from-purple-500': item.color.includes('purple'),
+               'bg-gradient-to-tl from-yellow-500': item.color.includes('yellow')
+             }"></div>
+      </a>
+    </div>
+
+    <!-- Router Outlet for child routes -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
+
