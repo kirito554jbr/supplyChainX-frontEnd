@@ -3,7 +3,9 @@ export interface Bom {
   idBOM?: number;
   product_id: number;
   material_id: number;
-  quantity: string;
+  quantity: number;
+  productName?: string;
+  materialName?: string;
 }
 
 export interface Product {

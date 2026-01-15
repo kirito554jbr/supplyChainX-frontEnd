@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { RawMaterialsService } from '../../../shared/components/services/raw-materials.service';
 import { SuppliersService } from '../../../shared/components/services/suppliers.service';
+import { AuthService } from '../../../shared/components/services/auth.service';
 import { RawMaterial, Supplier } from '../../../core/models/approvisionnement.model';
 
 @Component({
@@ -31,12 +33,24 @@ export class RawMaterialComponent implements OnInit {
 
   constructor(
     private materialsService: RawMaterialsService,
-    private suppliersService: SuppliersService
+    private suppliersService: SuppliersService,
+    private authService: AuthService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
     console.log('🚀 Raw Material Component Initialized');
     console.log('📍 API URL:', this.materialsService['apiUrl']);
+
+    // Check authentication status (for debugging)
+    const token = this.authService.getToken();
+    console.log('🔐 Authentication Check:', {
+      hasToken: !!token,
+      tokenPreview: token ? `${token.substring(0, 30)}...` : 'No token'
+    });
+
+    // Let the auth interceptor handle authentication
+    // If token is missing or invalid, the interceptor will redirect to login
     this.loadMaterials();
     this.loadSuppliers();
   }

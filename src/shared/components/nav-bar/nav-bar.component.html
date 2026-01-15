@@ -24,9 +24,9 @@
           <div class="flex space-x-4">
             <!-- Current: "bg-gray-950/50 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" -->
             <a routerLink="/" aria-current="page" class="rounded-md bg-gray-950/50 px-3 py-2 text-sm font-medium text-white">Home</a>
-            <a routerLink="/procurement/suppliers" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Approvisionnements</a>
-            <a routerLink="/products" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Products</a>
-            <a href="#" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Calendar</a>
+            <a routerLink="/procurement" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Procurement</a>
+            <a routerLink="/production" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Production</a>
+            <a routerLink="/admin/users" class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white">Users</a>
           </div>
         </div>
       </div>
@@ -39,20 +39,37 @@
           </svg>
         </button>
 
-        <!-- Profile dropdown -->
-        <el-dropdown class="relative ml-3">
-          <button class="relative flex rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
-            <span class="absolute -inset-1.5"></span>
-            <span class="sr-only">Open user menu</span>
-            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="" class="size-8 rounded-full bg-gray-800 outline outline-1 -outline-offset-1 outline-white/10" />
-          </button>
+        <!-- Profile dropdown - Show only when authenticated -->
+        <ng-container *ngIf="isAuthenticated()">
+          <el-dropdown class="relative ml-3">
+            <button class="relative flex rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+              <span class="absolute -inset-1.5"></span>
+              <span class="sr-only">Open user menu</span>
+              <!-- Avatar with user initials -->
+              <div class="size-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-semibold text-sm outline outline-1 -outline-offset-1 outline-white/10">
+                {{ getUserInitials() }}
+              </div>
+            </button>
 
-          <el-menu anchor="bottom end" popover class="m-0 w-48 origin-top-right rounded-md bg-gray-800 p-0 py-1 outline outline-1 -outline-offset-1 outline-white/10 transition [--anchor-gap:theme(spacing.2)] [transition-behavior:allow-discrete] data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in">
-            <a href="#" class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-none">Your profile</a>
-            <a href="#" class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-none">Settings</a>
-            <a href="#" class="block px-4 py-2 text-sm text-gray-300 focus:bg-white/5 focus:outline-none">Sign out</a>
-          </el-menu>
-        </el-dropdown>
+            <el-menu anchor="bottom end" popover class="m-0 w-48 origin-top-right rounded-md bg-gray-800 p-0 py-1 outline outline-1 -outline-offset-1 outline-white/10 transition [--anchor-gap:theme(spacing.2)] [transition-behavior:allow-discrete] data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in">
+              <!-- User info header -->
+              <div class="px-4 py-3 border-b border-white/10">
+                <p class="text-sm font-medium text-white">{{ getUserFullName() }}</p>
+                <p class="text-xs text-gray-400 truncate">{{ getUserEmail() }}</p>
+              </div>
+              <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-white/5 focus:bg-white/5 focus:outline-none">Your profile</a>
+              <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-white/5 focus:bg-white/5 focus:outline-none">Settings</a>
+              <button (click)="logout()" class="w-full text-left block px-4 py-2 text-sm text-gray-300 hover:bg-white/5 focus:bg-white/5 focus:outline-none">Sign out</button>
+            </el-menu>
+          </el-dropdown>
+        </ng-container>
+
+        <!-- Login button - Show only when not authenticated -->
+        <ng-container *ngIf="!isAuthenticated()">
+          <a routerLink="/login" class="ml-3 rounded-md bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-500 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-indigo-500">
+            Login
+          </a>
+        </ng-container>
       </div>
     </div>
   </div>
@@ -60,11 +77,24 @@
   <el-disclosure id="mobile-menu" hidden class="sm:hidden [&:not([hidden])]:block">
     <div class="space-y-1 px-2 pb-3 pt-2">
       <!-- Current: "bg-gray-950/50 text-white", Default: "text-gray-300 hover:bg-white/5 hover:text-white" -->
-      <a href="/" aria-current="page" class="block rounded-md bg-gray-950/50 px-3 py-2 text-base font-medium text-white">Home</a>
-      <a href="suppliers" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Suppliers</a>
-      <a href="products" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Products</a>
-      <a href="production/bom" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">BOM</a>
-      <a href="#" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Calendar</a>
+      <a routerLink="/" aria-current="page" class="block rounded-md bg-gray-950/50 px-3 py-2 text-base font-medium text-white">Home</a>
+      <a routerLink="/procurement" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Procurement</a>
+      <a routerLink="/production" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Production</a>
+      <a routerLink="/admin/users" class="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Users</a>
+
+      <!-- Mobile auth actions -->
+      <div class="border-t border-white/10 pt-4 pb-3">
+        <ng-container *ngIf="isAuthenticated()">
+          <button (click)="logout()" class="block w-full text-left rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">
+            Sign out
+          </button>
+        </ng-container>
+        <ng-container *ngIf="!isAuthenticated()">
+          <a routerLink="/login" class="block rounded-md bg-indigo-600 px-3 py-2 text-base font-medium text-white hover:bg-indigo-500">
+            Login
+          </a>
+        </ng-container>
+      </div>
     </div>
   </el-disclosure>
 </nav>

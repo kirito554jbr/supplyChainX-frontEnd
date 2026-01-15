@@ -25,10 +25,21 @@
     </button>
   </div>
 
+  <!-- Materials Restricted Info -->
+  <div *ngIf="materialsRestricted" class="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-lg mb-6 flex items-start gap-3">
+    <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+    </svg>
+    <div>
+      <p class="font-medium">Limited Access</p>
+      <p class="text-sm">Raw materials details are not available for your role. Material names will show as IDs.</p>
+    </div>
+  </div>
+
   <!-- Filters -->
   <div class="bg-white rounded-lg shadow-md p-6 mb-6">
     <h2 class="text-xl font-semibold text-gray-800 mb-4">Filters</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 gap-4" [ngClass]="materialsRestricted ? 'md:grid-cols-2' : 'md:grid-cols-3'">
       <div>
         <label class="block text-sm font-medium text-gray-700 mb-2">Product</label>
         <select
@@ -41,7 +52,7 @@
         </select>
       </div>
 
-      <div>
+      <div *ngIf="!materialsRestricted">
         <label class="block text-sm font-medium text-gray-700 mb-2">Material</label>
         <select
           [(ngModel)]="filterMaterialId"
@@ -104,7 +115,7 @@
                   </svg>
                 </div>
                 <div class="ml-4">
-                  <div class="text-sm font-medium text-gray-900">{{ getProductName(bom.product_id) }}</div>
+                  <div class="text-sm font-medium text-gray-900">{{ getProductName(bom.product_id, bom) }}</div>
                   <div class="text-sm text-gray-500">ID: {{ bom.product_id }}</div>
                 </div>
               </div>
@@ -117,7 +128,7 @@
                   </svg>
                 </div>
                 <div class="ml-4">
-                  <div class="text-sm font-medium text-gray-900">{{ getMaterialName(bom.material_id) }}</div>
+                  <div class="text-sm font-medium text-gray-900">{{ getMaterialName(bom.material_id, bom) }}</div>
                   <div class="text-sm text-gray-500">ID: {{ bom.material_id }}</div>
                 </div>
               </div>

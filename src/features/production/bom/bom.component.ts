@@ -21,6 +21,7 @@ export class BomComponent implements OnInit {
   materials: RawMaterial[] = [];
   isLoading = false;
   error: string | null = null;
+  materialsRestricted = false; // Track if user can't access raw materials
 
   // Form data
   showForm = false;
@@ -40,6 +41,8 @@ export class BomComponent implements OnInit {
   ngOnInit(): void {
     console.log('🚀 BOM Component Initialized');
     this.loadBOMs();
+    // Load products and materials for the form dropdowns
+    // These are optional since the BOM DTO includes productName and materialName
     this.loadProducts();
     this.loadMaterials();
   }
@@ -78,10 +81,20 @@ export class BomComponent implements OnInit {
     this.materialService.getAllRawMaterials().subscribe({
       next: (data) => {
         this.materials = data;
+        this.materialsRestricted = false;
         console.log('✅ Materials loaded:', data.length);
       },
       error: (err) => {
-        console.error('❌ Error loading materials:', err);
+        console.error('⚠️ Could not load materials:', err);
+        // For users without raw materials access (e.g., SUPERVISEUR_PRODUCTION),
+        // we'll just leave the materials array empty and they can still work with BOMs
+        if (err.status === 403) {
+          console.log('ℹ️ Raw materials access restricted for your role');
+          this.materials = [];
+          this.materialsRestricted = true;
+        } else {
+          console.error('❌ Error loading materials:', err);
+        }
       }
     });
   }
@@ -98,12 +111,22 @@ export class BomComponent implements OnInit {
     });
   }
 
-  getProductName(productId: number): string {
+  getProductName(productId: number, bom?: Bom): string {
+    // First try to use the productName from the BOM DTO (if backend provides it)
+    if (bom && bom.productName) {
+      return bom.productName;
+    }
+    // Fallback to finding product in the products array
     const product = this.products.find(p => p.idProduct === productId);
     return product ? product.name : `Product #${productId}`;
   }
 
-  getMaterialName(materialId: number): string {
+  getMaterialName(materialId: number, bom?: Bom): string {
+    // First try to use the materialName from the BOM DTO (if backend provides it)
+    if (bom && bom.materialName) {
+      return bom.materialName;
+    }
+    // Fallback to finding material in the materials array
     const material = this.materials.find(m => m.idRawMaterial === materialId);
     return material ? material.name : `Material #${materialId}`;
   }
@@ -206,7 +229,7 @@ export class BomComponent implements OnInit {
       this.error = 'Please select a material.';
       return false;
     }
-    if (!this.currentBom.quantity || parseFloat(this.currentBom.quantity) <= 0) {
+    if (!this.currentBom.quantity || this.currentBom.quantity <= 0) {
       this.error = 'Please enter a valid quantity greater than 0.';
       return false;
     }
@@ -217,7 +240,7 @@ export class BomComponent implements OnInit {
     return {
       product_id: 0,
       material_id: 0,
-      quantity: ''
+      quantity: 0
     };
   }
 }

@@ -129,30 +129,37 @@ export class RawMaterialsService {
       // Backend error
       console.error(
         `❌ Backend returned code ${error.status}, ` +
-        `body was: ${JSON.stringify(error.error)}`
+        `body was:`, error.error
       );
+
+      // Try to extract backend error message
+      const backendMessage = error.error?.message || error.error?.error;
 
       switch (error.status) {
         case 0:
           errorMessage = 'Impossible de se connecter au serveur. Vérifiez que le backend est démarré.';
           break;
         case 400:
-          errorMessage = 'Requête invalide. Vérifiez les données envoyées.';
+          // Show backend message if available
+          errorMessage = backendMessage || 'Requête invalide. Vérifiez les données envoyées.';
+          if (backendMessage && backendMessage.includes('not authenticated')) {
+            errorMessage = 'Session expirée. Veuillez vous reconnecter.';
+          }
           break;
         case 401:
-          errorMessage = 'Non autorisé. Veuillez vous connecter.';
+          errorMessage = backendMessage || 'Non autorisé. Veuillez vous connecter.';
           break;
         case 403:
-          errorMessage = 'Accès refusé. Vous n\'avez pas les permissions nécessaires.';
+          errorMessage = 'Accès refusé. Vous n\'avez pas les permissions nécessaires pour cette action.';
           break;
         case 404:
           errorMessage = 'Ressource non trouvée.';
           break;
         case 500:
-          errorMessage = 'Erreur serveur. Veuillez réessayer plus tard.';
+          errorMessage = backendMessage || 'Erreur serveur. Veuillez réessayer plus tard.';
           break;
         default:
-          errorMessage = `Erreur ${error.status}: ${error.message}`;
+          errorMessage = backendMessage || `Erreur ${error.status}: ${error.message}`;
       }
     }
 
