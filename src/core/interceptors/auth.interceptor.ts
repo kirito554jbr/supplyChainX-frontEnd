@@ -1,11 +1,23 @@
 import { inject } from '@angular/core';
 import {
   HttpInterceptorFn,
-  HttpErrorResponse
+  HttpErrorResponse,
+  HttpRequest
 } from '@angular/common/http';
-import { catchError, throwError } from 'rxjs';
+import { catchError, throwError, switchMap } from 'rxjs';
 import { Router } from '@angular/router';
 import { AuthService } from '../../shared/components/services/auth.service';
+
+/**
+ * Helper function to add Authorization header to request
+ */
+function addTokenToRequest(request: HttpRequest<any>, token: string): HttpRequest<any> {
+  return request.clone({
+    setHeaders: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+}
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
@@ -23,11 +35,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   // Clone request and add Authorization header if token exists
   let authReq = req;
   if (token) {
-    authReq = req.clone({
-      setHeaders: {
-        Authorization: `Bearer ${token}` // Standard JWT format
-      }
-    });
+    authReq = addTokenToRequest(req, token);
     console.log('✅ Authorization header added');
   } else {
     console.warn('⚠️ No token found, request sent without authentication');
@@ -41,10 +49,31 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         url: error.url
       });
 
-      // Handle authentication errors
-      if (error.status === 401 || error.status === 403) {
-        console.log('🔒 Authentication error, redirecting to login');
-        // Token expired or invalid
+      // Handle 401 errors with token refresh (except for refresh endpoint itself)
+      if (error.status === 401 && !req.url.includes('/auth/refresh') && !req.url.includes('/auth/login')) {
+        console.log('🔄 Token expired, attempting to refresh token...');
+
+        return authService.refreshToken().pipe(
+          switchMap((response) => {
+            // Token refresh successful - retry original request with new token
+            console.log('✅ Token refreshed successfully, retrying original request');
+            const newToken = response.accessToken;
+            const retryReq = addTokenToRequest(req, newToken);
+            return next(retryReq);
+          }),
+          catchError((refreshError) => {
+            // Token refresh failed - logout user
+            console.error('❌ Token refresh failed, logging out user');
+            authService.logout();
+            router.navigate(['/login']);
+            return throwError(() => refreshError);
+          })
+        );
+      }
+
+      // Handle 403 errors or other authentication failures
+      if (error.status === 403 || (error.status === 401 && req.url.includes('/auth/refresh'))) {
+        console.log('🔒 Authentication/Authorization error, redirecting to login');
         authService.logout();
         router.navigate(['/login']);
       }

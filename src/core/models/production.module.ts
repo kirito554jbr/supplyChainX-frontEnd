@@ -8,22 +8,27 @@ export interface Bom {
   materialName?: string;
 }
 
-export interface Product {
+// DTO for creating/updating products (matches backend ProductDTO)
+export interface ProductDTO {
   idProduct?: number;
   name: string;
   productionTime: number;
   cost: number;
   stock: number;
-  boms?: Bom;
+  boms?: Bom[];
 }
 
-export interface ProductResponseDTO{
+// Response DTO (matches backend ProductResponseDTO)
+export interface ProductResponseDTO {
   idProduct?: number;
   name: string;
   productionTime: number;
   cost: number;
   stock: number;
 }
+
+// Alias for backward compatibility
+export interface Product extends ProductDTO {}
 
 
 export interface ProductionOrderDTO{

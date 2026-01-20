@@ -21,6 +21,18 @@ export const routes: Routes = [
       .then(m => m.UnauthorizedComponent)
   },
 
+  // Products route - accessible to production roles
+  {
+    path: 'products',
+    component: ProductsComponent,
+    canActivate: [roleGuard([
+      Role.ADMIN,
+      Role.CHEF_PRODUCTION,
+      Role.SUPERVISEUR_PRODUCTION,
+      Role.PLANIFICATEUR
+    ])]
+  },
+
 
 
   // Procurement routes - Supply Manager, Logistics Supervisor

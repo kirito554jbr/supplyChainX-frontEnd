@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { Observable, Subscription, timer, throwError } from 'rxjs';
+import { tap, switchMap, take } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { environment } from '../../../core/config/environment';
 import { AuthApi } from '../../../api/auth.api';
@@ -9,6 +9,7 @@ import { AuthApi } from '../../../api/auth.api';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private apiUrl = `${environment.apiUrl}${AuthApi.BASE}`;
+  private refreshSubscription?: Subscription;
 
   constructor(
     private http: HttpClient,
@@ -30,10 +31,14 @@ export class AuthService {
         // Automatically save token after successful login
         if (response && response.accessToken) {
           this.saveToken(response.accessToken);
-          // Optionally save refresh token
+          // save refresh token
           if (response.refreshToken) {
             localStorage.setItem(environment.refreshTokenStorageKey, response.refreshToken);
           }
+
+          // Start automatic token refresh
+          console.log('✅ Login successful, starting automatic token refresh');
+          this.startTokenRefresh();
         }
       })
     );
@@ -68,6 +73,9 @@ export class AuthService {
    * Logout user and clear tokens
    */
   logout(): void {
+    // Stop automatic token refresh
+    this.stopTokenRefresh();
+
     localStorage.removeItem(environment.tokenStorageKey);
     localStorage.removeItem(environment.refreshTokenStorageKey);
     this.router.navigate(['/login']);
@@ -150,19 +158,96 @@ export class AuthService {
   }
 
   /**
-   * Optional: Refresh access token
+   * Refresh access token using refresh token
    * @returns Observable with new token
    */
   refreshToken(): Observable<any> {
     const refreshToken = localStorage.getItem(environment.refreshTokenStorageKey);
+
+    if (!refreshToken) {
+      console.error('❌ No refresh token available');
+      return throwError(() => new Error('No refresh token available'));
+    }
+
     return this.http.post<any>(`${this.apiUrl}${AuthApi.REFRESH}`, {
       refreshToken
     }).pipe(
       tap(response => {
         if (response && response.accessToken) {
           this.saveToken(response.accessToken);
+          console.log('✅ New access token saved');
+
+          // If backend also returns new refresh token (token rotation)
+          if (response.refreshToken) {
+            localStorage.setItem(environment.refreshTokenStorageKey, response.refreshToken);
+            console.log('✅ New refresh token saved (token rotation)');
+          }
+
+          // Restart automatic token refresh with new token
+          this.startTokenRefresh();
         }
       })
     );
+  }
+
+  /**
+   * Start automatic token refresh before expiration
+   * Refreshes token 1 minute before it expires
+   */
+  startTokenRefresh(): void {
+    // Stop any existing refresh timer
+    this.stopTokenRefresh();
+
+    const token = this.getToken();
+    if (!token) {
+      console.warn('⚠️ No token available for auto-refresh');
+      return;
+    }
+
+    try {
+      // Decode token to get expiration time
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      const exp = payload.exp * 1000; // Convert to milliseconds
+      const now = Date.now();
+      const timeUntilExpiry = exp - now;
+
+      // Refresh 1 minute (60000ms) before expiration
+      // If token expires in less than 1 minute, refresh immediately
+      const refreshTime = Math.max(0, timeUntilExpiry - 60000);
+
+      console.log(`⏰ Token will be refreshed in ${Math.floor(refreshTime / 1000)} seconds`);
+      console.log(`📅 Token expires at: ${new Date(exp).toLocaleString()}`);
+
+      // Schedule automatic refresh
+      this.refreshSubscription = timer(refreshTime).pipe(
+        take(1),
+        switchMap(() => {
+          console.log('🔄 Proactive token refresh triggered');
+          return this.refreshToken();
+        })
+      ).subscribe({
+        next: () => {
+          console.log('✅ Proactive token refresh successful');
+          // startTokenRefresh is already called in refreshToken's tap
+        },
+        error: (error) => {
+          console.error('❌ Proactive token refresh failed:', error);
+          this.logout();
+        }
+      });
+    } catch (error) {
+      console.error('❌ Error parsing token for refresh schedule:', error);
+    }
+  }
+
+  /**
+   * Stop automatic token refresh
+   */
+  stopTokenRefresh(): void {
+    if (this.refreshSubscription) {
+      this.refreshSubscription.unsubscribe();
+      this.refreshSubscription = undefined;
+      console.log('⏹️ Automatic token refresh stopped');
+    }
   }
 }
