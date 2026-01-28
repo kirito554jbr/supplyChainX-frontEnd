@@ -106,6 +106,19 @@ export const routes: Routes = [
     ]
   },
 
+  // Delivery Dashboard - Delivery Supervisor, Sales Manager
+  {
+    path: 'delivery',
+    canActivate: [roleGuard([
+      Role.ADMIN,
+      Role.SUPERVISEUR_LIVRAISONS,
+      Role.GESTIONNAIRE_COMMERCIAL,
+      Role.SUPERVISEUR_LOGISTIQUE
+    ])],
+    loadComponent: () => import('./features/delivery/components/delivery-dashboard/delivery-dashboard.component')
+      .then(m => m.DeliveryDashboardComponent)
+  },
+
   // Admin routes - Admin only
   {
     path: 'admin',

@@ -1,0 +1,94 @@
+<div class="customer-list-container">
+  <div class="header">
+    <h2>Customer Management</h2>
+    <button (click)="toggleCreateForm()" class="btn-create">
+      {{ showCreateForm ? 'Cancel' : '+ Create New Customer' }}
+    </button>
+  </div>
+
+  <!-- Create/Edit Customer Form -->
+  <div *ngIf="showCreateForm" class="create-form-container">
+    <h3>{{ isEditMode ? 'Edit Customer' : 'Create New Customer' }}</h3>
+    <form [formGroup]="customerForm" (ngSubmit)="onSubmitCustomerForm()" class="customer-form">
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input type="text" id="name" formControlName="name" class="form-control" placeholder="Enter customer name">
+        <div *ngIf="customerForm.get('name')?.invalid && customerForm.get('name')?.touched" class="error-text">
+          Customer name is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="adress">Address *</label>
+        <input type="text" id="adress" formControlName="adress" class="form-control" placeholder="Enter address">
+        <div *ngIf="customerForm.get('adress')?.invalid && customerForm.get('adress')?.touched" class="error-text">
+          Address is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="city">City *</label>
+        <input type="text" id="city" formControlName="city" class="form-control" placeholder="Enter city">
+        <div *ngIf="customerForm.get('city')?.invalid && customerForm.get('city')?.touched" class="error-text">
+          City is required
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="customerForm.invalid" class="btn-submit">
+          {{ isEditMode ? 'Update Customer' : 'Create Customer' }}
+        </button>
+        <button type="button" (click)="toggleCreateForm()" class="btn-cancel">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div *ngIf="loading$ | async" class="loading-spinner">
+    <p>Loading customers...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error$ | async as error" class="error-message">
+    <p>Error: {{ error }}</p>
+  </div>
+
+  <!-- Customers Table -->
+  <div *ngIf="!(loading$ | async) && !(error$ | async)" class="customers-table">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Address</th>
+          <th>City</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let customer of customers$ | async">
+          <td>{{ customer.idCustomer }}</td>
+          <td>{{ customer.name }}</td>
+          <td>{{ customer.adress }}</td>
+          <td>{{ customer.city }}</td>
+          <td>
+            <button (click)="onEditCustomer(customer)" class="btn-edit">
+              Edit
+            </button>
+            <button (click)="onDeleteCustomer(customer.idCustomer!)" class="btn-delete">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Empty State -->
+    <div *ngIf="(customers$ | async)?.length === 0" class="empty-state">
+      <p>No customers found.</p>
+    </div>
+  </div>
+</div>
+

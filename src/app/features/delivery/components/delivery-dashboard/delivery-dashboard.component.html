@@ -1,0 +1,85 @@
+<div class="delivery-dashboard">
+  <!-- Dashboard Header -->
+  <div class="dashboard-header">
+    <h1>Delivery Management Dashboard</h1>
+    <p class="dashboard-subtitle">Monitor and manage all delivery orders</p>
+  </div>
+
+  <!-- Dashboard Stats -->
+  <div class="dashboard-stats">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="fa fa-shopping-cart"></i>
+      </div>
+      <div class="stat-content">
+        <h3>Total Orders</h3>
+        <p class="stat-value">{{ totalOrders$ | async }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon pending">
+        <i class="fa fa-clock-o"></i>
+      </div>
+      <div class="stat-content">
+        <h3>In Preparation</h3>
+        <p class="stat-value">{{ totaleOredersEnPreparation$ | async}}</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon in-route">
+        <i class="fa fa-truck"></i>
+      </div>
+      <div class="stat-content">
+        <h3>En Route</h3>
+        <p class="stat-value">{{ totaleOrdersEnRoute$ | async}}</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon delivered">
+        <i class="fa fa-check-circle"></i>
+      </div>
+      <div class="stat-content">
+        <h3>Delivered</h3>
+        <p class="stat-value">{{ totaleOrdersLivree$ | async}}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <button class="btn-action btn-primary">
+      <i class="fa fa-plus"></i> New Order
+    </button>
+    <button class="btn-action btn-secondary">
+      <i class="fa fa-file-excel-o"></i> Export Orders
+    </button>
+    <button class="btn-action btn-secondary">
+      <i class="fa fa-filter"></i> Filter Orders
+    </button>
+  </div>
+
+  <!-- Tabs for Orders and Customers -->
+  <div class="dashboard-tabs">
+    <button
+      class="tab-button"
+      [class.active]="activeTab === 'orders'"
+      (click)="activeTab = 'orders'">
+      <i class="fa fa-shopping-cart"></i> Orders
+    </button>
+    <button
+      class="tab-button"
+      [class.active]="activeTab === 'customers'"
+      (click)="activeTab = 'customers'">
+      <i class="fa fa-users"></i> Customers
+    </button>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div class="dashboard-content">
+    <app-order-list *ngIf="activeTab === 'orders'"></app-order-list>
+    <app-customer-list *ngIf="activeTab === 'customers'"></app-customer-list>
+  </div>
+</div>
